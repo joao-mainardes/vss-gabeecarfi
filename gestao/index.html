@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabe e Carfi · gestão · prévia</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../sistema/logo/logo-gec-ciano.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=Michroma&display=swap">
+<link rel="stylesheet" href="../sistema/tokens.css?v=1">
+<link rel="stylesheet" href="../sistema/componentes.css?v=1">
+<link rel="stylesheet" href="gestao.css?v=1">
+</head>
+<body>
+<div class="aviso" role="note">
+  <strong>Prévia com dados fictícios.</strong> Shows, valores e nomes são exemplos e não sugerem preço. O que você muda fica só neste navegador. A versão de uso terá login com senha e é um projeto à parte.
+  <button type="button" class="aviso__zerar" id="zerar">Restaurar exemplo</button>
+</div>
+<header class="barra">
+  <a class="barra__marca" href="../" aria-label="Voltar ao site"><img src="../sistema/logo/logo-gec-branco.webp" alt="Gabe e Carfi" width="1400" height="566"></a>
+  <p class="barra__nome">Gestão</p>
+  <nav class="abas" role="tablist" aria-label="Áreas">
+    <button role="tab" id="tab-agenda" aria-controls="v-agenda" aria-selected="true">Agenda</button>
+    <button role="tab" id="tab-shows" aria-controls="v-shows" aria-selected="false" tabindex="-1">Shows</button>
+    <button role="tab" id="tab-financeiro" aria-controls="v-financeiro" aria-selected="false" tabindex="-1">Financeiro</button>
+    <button role="tab" id="tab-equipe" aria-controls="v-equipe" aria-selected="false" tabindex="-1">Equipe</button>
+  </nav>
+  <button class="gc-botao barra__novo" type="button" id="novo">Novo show</button>
+</header>
+
+<main class="corpo">
+  <section id="v-agenda" role="tabpanel" aria-labelledby="tab-agenda" class="vista">
+    <div class="resumo" id="resumo"></div>
+    <div class="agenda">
+      <div class="cal">
+        <div class="cal__topo">
+          <button type="button" class="cal__seta" id="mes-ant" aria-label="Mês anterior">‹</button>
+          <h2 class="cal__mes" id="mes-nome"></h2>
+          <button type="button" class="cal__seta" id="mes-prox" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="cal__grade" id="cal" role="grid" aria-labelledby="mes-nome"></div>
+        <ul class="legenda" aria-label="Legenda">
+          <li><i class="st st--pedido"></i>Pedido</li><li><i class="st st--proposta"></i>Proposta</li><li><i class="st st--fechado"></i>Fechado</li><li><i class="st st--realizado"></i>Realizado</li>
+        </ul>
+      </div>
+      <div class="proximos">
+        <h2 class="h">Próximos shows</h2>
+        <ol class="lista" id="proximos"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-shows" role="tabpanel" aria-labelledby="tab-shows" class="vista" hidden>
+    <h2 class="h">Do pedido ao show feito</h2>
+    <p class="sub">Cada pedido de orçamento entra como card e anda até o show realizado.</p>
+    <div class="funil" id="funil"></div>
+  </section>
+
+  <section id="v-financeiro" role="tabpanel" aria-labelledby="tab-financeiro" class="vista" hidden>
+    <div class="fin__topo">
+      <h2 class="h">Resultado por show</h2>
+      <label class="gc-campo fin__filtro"><span>Período</span>
+        <select id="periodo"></select>
+      </label>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabela-rola"><table class="fin" id="fin"></table></div>
+  </section>
+
+  <section id="v-equipe" role="tabpanel" aria-labelledby="tab-equipe" class="vista" hidden>
+    <h2 class="h">Banda e equipe</h2>
+    <p class="sub">Cinco músicos fixos e quem fecha a agenda. Nomes de exemplo.</p>
+    <ul class="equipe" id="equipe"></ul>
+  </section>
+</main>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-t">
+  <form method="dialog" id="ficha-form">
+    <div class="ficha__topo"><h2 id="ficha-t">Show</h2><button class="ficha__x" value="cancelar" aria-label="Fechar">×</button></div>
+    <div class="ficha__grade">
+      <label class="gc-campo"><span>Data</span><input type="date" name="data" required></label>
+      <label class="gc-campo"><span>Horário</span><input type="time" name="hora"></label>
+      <label class="gc-campo"><span>Evento</span>
+        <select name="tipo"><option>Casamento</option><option>Formatura</option><option>Festa particular</option><option>Evento de empresa</option><option>Casa de show ou bar</option></select></label>
+      <label class="gc-campo"><span>Status</span>
+        <select name="status"><option value="pedido">Pedido</option><option value="proposta">Proposta</option><option value="fechado">Fechado</option><option value="realizado">Realizado</option><option value="perdido">Perdido</option></select></label>
+      <label class="gc-campo ficha__largo"><span>Local</span><input name="local" placeholder="Nome do lugar"></label>
+      <label class="gc-campo"><span>Cidade</span><input name="cidade" placeholder="Curitiba"></label>
+      <label class="gc-campo"><span>Contratante</span><input name="contratante"></label>
+      <label class="gc-campo"><span>Cachê (R$)</span><input name="cache" inputmode="numeric"></label>
+      <label class="gc-campo"><span>Banda (R$)</span><input name="d_banda" inputmode="numeric"></label>
+      <label class="gc-campo"><span>Transporte (R$)</span><input name="d_transporte" inputmode="numeric"></label>
+      <label class="gc-campo"><span>Agência (%)</span><input name="agencia_pct" inputmode="numeric"></label>
+      <label class="gc-campo"><span>Outros custos (R$)</span><input name="d_outros" inputmode="numeric"></label>
+    </div>
+    <fieldset class="checks"><legend>Checklist</legend><div id="checks"></div></fieldset>
+    <p class="ficha__resultado" id="ficha-res" aria-live="polite"></p>
+    <div class="ficha__acoes">
+      <button class="gc-botao" value="salvar" id="salvar">Salvar</button>
+      <a class="gc-botao gc-botao--contorno" id="gcal" target="_blank" rel="noopener">Pôr no Google Agenda</a>
+      <button class="ficha__apagar" value="apagar" id="apagar" type="submit">Apagar</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="gestao.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* Gabe e Carfi · apresentações · usa ../sistema/tokens.css */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--gc-preto);color:var(--gc-branco);font:400 var(--gc-t-corpo)/1.55 var(--gc-fonte-texto);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+p,h1,h2,h3{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gc-ciano-claro);outline-offset:3px}
+.gc-larga{text-transform:uppercase}
+
+.slide{position:relative;height:100svh;min-height:560px;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,80px);background:var(--fundo);color:var(--tinta)}
+.slide>*{position:relative;z-index:1}
+.slide__pe{position:absolute!important;left:clamp(24px,5vw,80px);right:clamp(24px,5vw,80px);top:clamp(20px,3.5vw,44px);display:flex;justify-content:space-between;align-items:center;font-size:var(--gc-t-sm);color:var(--tinta-suave);z-index:3}
+.slide__pe img{width:64px;height:auto}
+.t{font:400 var(--gc-t-h2)/.95 var(--gc-fonte-titulo);text-transform:uppercase;max-width:16ch}
+.t em{font-style:normal;color:var(--destaque)}
+.lead{font-size:var(--gc-t-lead);line-height:1.5;max-width:46ch;margin-top:20px}
+.lead--suave{color:var(--tinta-suave)}
+.lead strong{color:var(--tinta)}
+
+/* Capa: o painel de LED recortado na inclinação da faixa */
+.slide__painel{position:absolute!important;right:0;top:0;bottom:0;width:62%;z-index:0!important;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.slide__painel img{width:100%;height:100%;object-fit:cover}
+.capa{max-width:46%}
+.capa .gc-larga{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.capa__nome img{width:100%;max-width:min(480px,30vw);height:auto}
+.capa__frase{font:500 clamp(20px,1.9vw,28px)/1.35 var(--gc-fonte-texto);max-width:26ch;margin-top:28px}
+
+.slide__recorte{position:absolute!important;right:4%;bottom:0;height:92%;width:auto;z-index:0!important}
+.slide__recorte--fim{right:6%}
+.col{max-width:52%}
+
+.slide__fundo{position:absolute!important;inset:0;z-index:0!important}
+.slide__fundo img{width:100%;height:100%;object-fit:cover}
+.slide__fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,10,.95) 15%,rgba(7,9,10,.7) 55%,rgba(7,9,10,.35))}
+
+.slide__fundo--tinta img{filter:grayscale(1) contrast(1.05)}
+.slide__fundo--tinta::after{background:linear-gradient(to top,rgba(11,74,80,.98) 30%,rgba(11,74,80,.78) 65%,rgba(11,74,80,.55))}
+.grade3,.grade4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,40px);margin-top:clamp(24px,4vw,56px)}
+.grade4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.item{border-top:3px solid var(--destaque);padding-top:16px}
+.item h3{font:400 var(--gc-t-h3)/1.1 var(--gc-fonte-titulo);text-transform:uppercase;margin-bottom:8px}
+.item p{color:var(--tinta-suave);font-size:var(--gc-t-lead);line-height:1.4}
+.pendente{align-self:flex-start;margin-top:28px;padding:8px 14px;border:2px dashed var(--gc-alerta);font-size:var(--gc-t-sm);font-weight:700}
+
+.mosaico{position:absolute!important;inset:0;z-index:0!important;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:8px}
+.mosaico img{width:100%;height:100%;object-fit:cover}
+.mosaico::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,10,.96) 10%,rgba(7,9,10,.5) 50%,rgba(7,9,10,.15))}
+.t--sobre{font-size:var(--gc-t-mega);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--gc-ciano)}
+
+.faixas{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;max-width:820px}
+.faixas li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0;border-top:2px solid rgba(242,245,245,.25)}
+.faixas strong{font:400 var(--gc-t-h3)/1 var(--gc-fonte-titulo);text-transform:uppercase}
+.faixas span{color:var(--tinta-suave);text-align:right}
+
+.tabela{width:100%;max-width:1200px;border-collapse:collapse;margin-top:clamp(20px,3vw,40px);font-size:var(--gc-t-lead)}
+.tabela th{text-align:left;font:400 12px/1.4 var(--gc-fonte-larga);letter-spacing:var(--gc-tracking-largo);text-transform:uppercase;color:var(--gc-ciano);padding:0 16px 10px 0}
+.tabela td{padding:14px 16px 14px 0;border-top:2px solid var(--fundo-2)}
+.tabela td:first-child{font:400 var(--gc-t-h3)/1 var(--gc-fonte-titulo);text-transform:uppercase}
+.tabela .valor{color:var(--destaque);font-weight:700;white-space:nowrap}
+
+.contatos{display:flex;flex-direction:column;gap:6px;margin-top:28px}
+.contato{font:400 clamp(30px,4vw,64px)/1.05 var(--gc-fonte-titulo);text-transform:uppercase;text-decoration:none;color:var(--gc-ciano)}
+.contato:hover{text-decoration:underline;text-underline-offset:8px}
+
+.nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:10px}
+.nav a{width:12px;height:12px;border:2px solid var(--gc-branco);display:block;transform:skewX(-24deg);transition:background-color var(--gc-dur-rapida)}
+.nav a[aria-current="true"]{background:var(--gc-ciano);border-color:var(--gc-ciano)}
+.troca{position:fixed;right:18px;bottom:18px;z-index:9;padding:10px 14px;background:var(--gc-preto);border:2px solid var(--gc-ciano);color:var(--gc-branco);font:700 14px/1 var(--gc-fonte-texto);text-decoration:none}
+
+@media (max-width:820px){
+  .slide{height:auto;min-height:100svh;padding-top:100px}
+  .slide__painel{position:relative!important;width:calc(100% + 48px);height:auto;aspect-ratio:16/9;margin:0 -24px 24px 0;align-self:flex-end;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+  .capa,.col{max-width:none}
+  .slide__recorte{position:relative!important;height:auto;width:80%;max-width:360px;right:auto;align-self:center;order:2;margin-top:24px;margin-bottom:-24px}
+  .grade3,.grade4{grid-template-columns:1fr}
+  .mosaico{grid-template-columns:1fr 1fr}
+  .mosaico img:nth-child(2){display:none}
+  .nav{display:none}
+  .tabela{font-size:var(--gc-t-corpo)}
+  .tabela td:nth-child(2),.tabela th:nth-child(2){display:none}
+  .faixas li{flex-direction:column;gap:4px}
+  .faixas span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:1600px 900px;margin:0}
+@media print{
+  html{scroll-snap-type:none}
+  .slide{height:900px;width:1600px;break-after:page}
+  .nav,.troca{display:none}
+}
